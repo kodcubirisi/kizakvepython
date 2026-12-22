@@ -18,11 +18,15 @@
     <button id="tam" class="cam yuvar" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     <button id="ayar-ac" class="cam yuvar" aria-label="Ayarlar" title="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
   </div>
+  <div id="sol">
   <div id="olcum">
     <span id="sira"></span><span id="para"></span><span id="saat"></span><span id="hizim"></span>
-    <label>Enerji<i><b id="enerji"></b></i></label><label>Isı<i class="isi"><b id="isi"></b></i></label>
+    <label>Enerji<i><b id="enerji"></b></i></label><label>Isı<i class="isi"><b id="isi"></b></i></label><span id="kopekler" title="Köpeklerin sağlığı"></span>
   </div>
+  <div id="hedef"></div>
   <div id="haber" aria-live="polite"></div>
+  </div>
+  <div id="kovala" hidden><span id="kov-yazi"></span><i><b id="kov-bar"></b></i><button id="kov-kod">Kodla kurtul</button></div>
   <div id="bakis" aria-label="Kamera">
     <button data-b="yakin" aria-label="Yaklaş">+</button><button data-b="uzak" aria-label="Uzaklaş">−</button>
     <button data-b="sol" aria-label="Kamerayı sola çevir"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button data-b="sag" aria-label="Kamerayı sağa çevir"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
@@ -39,13 +43,15 @@
   <div class="ust"><h2 id="durak-ad"></h2><p id="durak-yazi"></p></div>
   <div class="grup"><b>Otur</b><button data-o="bahce">Bahçe</button><button data-o="cam">Cam kenarı</button><button data-o="soba">Soba başı</button></div>
   <div class="grup" id="icecekler"><b>İç</b></div>
+  <div class="grup"><button id="veteriner"></button></div>
   <div class="grup son"><button id="durak-dukkan">Dükkân</button><button id="durak-ana" class="ana"></button></div>
 </section>
 
 <section id="panel" hidden aria-label="Kod görevi">
   <div id="baslik"><span id="tur"></span><h2 id="ad"></h2><span id="odul"></span></div>
   <div id="asama"></div>
-  <p id="soru"></p>
+  <p id="hikaye"></p>
+  <div id="soru-kutu"><b>Görevin</b><p id="soru"></p></div>
   <details id="ders"><summary id="konu"></summary><p id="ders-metin"></p><pre id="ders-ornek" class="kodk"></pre></details>
   <figure id="mini" hidden><figcaption></figcaption><div class="kay"><div id="izgara"></div></div></figure>
   <div id="hazir" hidden></div>
@@ -72,8 +78,8 @@
 <dialog id="menu">
   <form method="dialog"><h2>Bölümler</h2><button>Kapat</button></form>
   <p id="toplam"></p><div id="duzeyler"></div>
-  <div class="dip"><button id="devam" class="ana" hidden></button><button id="dukkan-ac">Dükkân</button><button id="nasil2">Nasıl oynanır?</button><button id="ogretmen">Öğretmen girişi</button></div>
-  <form id="ogretmen-form" hidden><label for="sifre">Öğretmen kodu (bütün bölümleri açar)</label><div><input id="sifre" autocomplete="off" inputmode="numeric"><button class="ana">Kilitleri aç</button></div><p id="ogretmen-not"></p></form>
+  <div class="dip"><button id="devam" class="ana" hidden></button><button id="dukkan-ac">Dükkân</button><button id="nasil2">Nasıl oynanır?</button><button id="ogretmen">Admin girişi</button></div>
+  <form id="ogretmen-form" hidden><label for="sifre">Admin şifresi</label><div><input id="sifre" type="password" autocomplete="off" autocapitalize="off"><button class="ana">Giriş yap</button></div><p id="ogretmen-not"></p></form>
 </dialog>
 
 <dialog id="dukkan"><form method="dialog"><h2>Dükkân</h2><strong id="kese"></strong><button>Kapat</button></form><div id="raflar"></div></dialog>
@@ -88,6 +94,9 @@
     <section><h3>Bölümler</h3><p>Sıra print, değişken, işlemler, if, döngüler diye ilerler. Her bölüm yarıştan önce üç adımlık bir dersle başlar: örneği çalıştır, boşluğu doldur, kendin yaz. Sonra öğrendiğini yolda kullanırsın.</p></section>
     <section><h3>Kod görevleri</h3><p>Kodu iki yoldan yazabilirsin: hazır parçaları sürükleyip bırak ya da klavyeyle yaz. İstediğin an birinden diğerine geç, yazdıkların kaybolmaz. Parçayı iki satırın arasına bırakırsan eklenir, bir satırın üstüne bırakırsan onun yerine geçer. Satıra dokununca sola, sağa kaydırma ve silme düğmeleri çıkar. Beş tür görev var: eksik kodu tamamla, hatalı kodu düzelt, kodu sıfırdan yaz, satırları sırala, çıktıyı tahmin et. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> kodu çalıştırır.</p></section>
     <section><h3>İpuçları</h3><p>İlk ipucu konunun kuralını hatırlatır, sonrakiler çözüme yaklaştırır. Üç ipucu var ve her biri 8 para eksiltir. Üçünden sonra da çözemezsen doğru cevap gösterilir; o görevden para gelmez ama yola devam edersin.</p></section>
+    <section><h3>Sürüş ve kod dengesi</h3><p>Yolda küçük hedefler var: para topla, çarpmadan git, hızlı sür. Hedefi tutturunca ipucu bileti kazanırsın; bilet varken ipucu para eksiltmez. Görevleri ipucusuz arka arkaya çözersen yoldaki paralar iki, sonra üç kat değerlenir. İkisinde de iyi olana etap sonunda denge ödülü var.</p></section>
+    <section><h3>Köpeklerin sağlığı</h3><p>Yorulan köpek başını eğer ve yavaşlar; enerji biterse yatıp dinlenir. Yorgun ya da üşümüş köpek hastalanabilir. Dağ evindeki veteriner köpek başına 25 paraya iyileştirir. Paran yetmezse ona kodla yardım edebilirsin.</p></section>
+    <section><h3>Yabani hayvanlar</h3><p>Ayı kovalarsa ileriye tıkla ve hızlan; yetişirse kodla kurtulursun. Geyikler geçerken kızağa tıkla ve yavaşla: yol verirsen para kazanırsın.</p></section>
     <section><h3>Enerji ve ısı</h3><p>Köpekler koştukça yorulur, tipide üşür. Mama enerji, termos ısı verir. Isı çok düşerse durup kodla ateş yakman gerekir.</p></section>
     <section><h3>Tipi ve gece</h3><p>Tipide görüş kapanır. İstersen "Fırtına çağır" ile kendin çıkarabilirsin: zor olur ama paralar iki kat sayılır. Gece kızak yavaş gider ve çabuk geçer.</p></section>
     <section><h3>Dağ evleri</h3><p>Her etapta iki durak var. Kod görevlerini çöz, çayını al, bahçede, cam kenarında ya da soba başında manzarayı izle. Alarm çalınca kızağı topla; rakipler beklemez.</p></section>
@@ -97,7 +106,24 @@
 </dialog>
 
 <dialog id="bitti"><div id="yildiz"></div><h2 id="bitti-baslik"></h2><p id="bitti-metin"></p><ol id="kursu"></ol><ul id="bitti-liste"></ul><div class="dip"><button id="tekrar">Yeniden yarış</button><button id="bitti-dukkan">Dükkân</button><button id="sonraki" class="ana"></button></div></dialog>
-<dialog id="belge"><form method="dialog"><h2>Sertifika</h2><button>Kapat</button></form><canvas id="belge-tuval" width="1400" height="990"></canvas><div class="dip"><button id="belge-indir" class="ana" hidden>PNG olarak indir</button></div></dialog>
+<dialog id="belge"><form method="dialog"><h2>Sertifika</h2><button>Kapat</button></form>
+  <label id="belge-isim">Sertifikada yazacak isim<input id="belge-ad" maxlength="40" autocomplete="off" placeholder="Ad Soyad"></label>
+  <canvas id="belge-tuval" width="2000" height="1414"></canvas><div class="dip"><button id="belge-indir" class="ana">PNG olarak indir</button><button id="belge-yaz">Yazdır</button><p id="belge-not"></p></div></dialog>
+
+<dialog id="admin"><form method="dialog"><h2>Admin modu</h2><button>Kapat</button></form>
+  <div class="iki">
+    <section><h3>Bölümler</h3><p>Admin açıkken 16 bölümün hepsine girebilirsin.</p><label class="tikli"><input type="checkbox" id="ad-acik">Bu bilgisayarda öğrencilere de aç</label><button id="ad-bolum">Bölümleri göster</button></section>
+    <section><h3>Sertifika ver</h3>
+      <label>İsimler (her satıra bir kişi)<textarea id="ad-isim" rows="3" placeholder="Ad Soyad"></textarea></label>
+      <label>Seviye<select id="ad-seviye"></select></label>
+      <label>Okul ya da kurum (isteğe bağlı)<input id="ad-kurum" maxlength="70" autocomplete="off"></label>
+      <label>Öğretmen adı (isteğe bağlı)<input id="ad-imza" maxlength="40" autocomplete="off"></label>
+      <button id="ad-ver" class="ana">Sertifikayı hazırla</button></section>
+  </div>
+  <h3>Seviye sertifikaları</h3><div id="ad-ornek"></div>
+  <h3>Bu bilgisayarda verilen sertifikalar</h3><div id="ad-liste"></div>
+  <div class="dip"><button id="ad-cik">Admin modundan çık</button></div>
+</dialog>
 
 <script src="js/three.min.js"></script>
 <script src="js/python.js"></script>
@@ -106,6 +132,7 @@
 <script src="js/lessons.js"></script>
 <script src="js/blocks.js"></script>
 <script src="js/scene.js"></script>
+<script src="js/certificate.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

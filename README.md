@@ -27,9 +27,10 @@ Görev türleri: eksik kod, hatalı kod, kodu yaz, satırları sırala, çıktı
 
 Yola tıkla: o şeride geç. İleriye tıkla: hızlan. Kızağa tıkla: yavaşla. Oklar aynı işi yapar, boşluk zıplatır. Sürükle: kamerayı çevir. Tekerlek: yakınlaş. Ctrl+Enter: kodu çalıştır.
 
-## Öğretmen
+## Admin
 
-- Kod **1925**: Etaplar penceresinde "Öğretmen girişi" ile bütün etapları açar. `js/app.js` başındaki `OGRETMEN_KODU` satırından değişir. Kod dosyada açık durur.
+- **Admin modu:** Bölümler penceresinde "Admin girişi", şifre `a1s2d3`. Bütün bölümler açılır, sertifikalar görülür, istenen isme sertifika hazırlanır. Şifre `js/app.js` başındaki `ADMIN_SIFRE` satırında durur; dosyayı açan görebilir.
+- **Sertifika:** Bir seviyenin dört bölümünü bitiren "Kızakçı Python Uzmanı" sertifikası alır, ismini kendisi yazar.
 - İlerleme her bilgisayarın kendi tarayıcısında saklanır.
 - Görev eklemek ya da değiştirmek için `js/tasks.js`; alanların anlamı dosyanın başında yazılı.
 
@@ -44,6 +45,7 @@ js/tasks.js      düzeyler, etaplar, kod görevleri
 js/lessons.js    bölüm dersleri ve konu kuralları
 js/blocks.js     sürükle bırak kod parçaları
 js/scene.js      3B dünya
+js/certificate.js sertifika çizimi
 js/app.js        yarış, kod paneli, dağ evi, dükkân, ayarlar
 js/three.min.js  Three.js r160 (MIT lisansı)
 ```

@@ -128,12 +128,13 @@
       if (ad) { const t = sprite(ad, { bg: '#fff', h: .36 }); g.add(t); u.tag = t; }
       return Object.assign(g, { ud: u });
     }
-    function dogPoz(d, r, lie, hiz, sev, y0) {
+    function dogPoz(d, r, lie, hiz, sev, y0, yor = 0) {
+      if (d.ud.hasta) { yor = 1; hiz *= .8; }
       const u = d.ud, f = tnow * 16 * hiz + u.ph;
       d.position.y = y0 + u.hop + (sev ? Math.abs(Math.sin(tnow * 7 + u.ph)) * .2 : 0) - lie * .36 * u.s;
       u.body.position.y = r * Math.abs(Math.sin(f)) * .09 + (r ? 0 : Math.sin(tnow * 3 + u.ph) * .012); u.body.rotation.x = r * Math.sin(f) * .08;
       u.legs.forEach((l, i) => { l.rotation.x = lie ? (i < 2 ? -1.4 : 1.4) * lie : r * Math.sin(f + (i % 2 ? .5 : 0) + (i > 1 ? 2.4 : 0)) * .95; });
-      u.tail.rotation.z = Math.sin(tnow * (sev ? 18 : 7) + u.ph) * (lie ? .06 : .3); u.head.rotation.x = lie * .25;
+      u.tail.rotation.z = Math.sin(tnow * (sev ? 18 : 7) + u.ph) * (lie ? .06 : .3); u.head.rotation.x = lie * .25 + yor * (.5 + Math.sin(f * .5) * .08); u.head.position.y = 1.06 - yor * .2; u.tail.rotation.x = yor * 1.1; if (u.im) u.im.position.y = 1.85 + Math.sin(tnow * 3) * .06;
     }
 
     /* ---------- insan ---------- */
@@ -169,7 +170,7 @@
         bump(z) { let y = t.jy; for (const b of t.bumps) { const d = (z - b) / 1.7; y = Math.max(y, (1 - d * d) * 1.25); } return y; },
         guncel(dt, hiz) {
           t.sx += (t.x - t.sx) * Math.min(1, dt * 7 * hiz); team.position.set(t.x + t.shake, 0, t.z); team.rotation.y = t.yaw;
-          t.dogs.forEach(d => dogPoz(d, t.run, t.lie, Math.max(1, hiz * .8) * (t.run > 1 ? 1.4 : 1), t.sev, t.bump(t.z + d.ud.z)));
+          t.dogs.forEach(d => dogPoz(d, t.run, t.lie, Math.max(1, hiz * .8) * (t.run > 1 ? 1.4 : 1), t.sev, t.bump(t.z + d.ud.z), t.yor || 0));
           const sz = t.z + 4.35, sy = t.bump(sz); sled.position.set(t.sx, sy, sz); sled.rotation.set(Math.max(-.25, Math.min(.25, (t.bump(sz + .4) - t.bump(sz - .4)) * -.3)) + (t.run ? Math.sin(tnow * 13) * .008 : 0), Math.atan2(t.sx - t.x, 4) * .8, (t.x - t.sx) * -.05);
           hero.position.y = .1 + (t.sev ? Math.abs(Math.sin(tnow * 6)) * .16 : 0); hero.at.rotation.set(Math.sin(tnow * 9) * .12 - (t.run ? -.05 : .7), Math.sin(tnow * 7) * .2, 0); if (t.sev) { hero.hd.rotation.y = Math.sin(tnow * 3) * .4; hero.arms.forEach((a, i) => { a.rotation.x = 2.7 + Math.sin(tnow * 10 + i) * .3; }); } else hero.arms.forEach(a => { a.rotation.x = .75; });
           const p = rope.geometry.attributes.position, c = Math.cos(t.yaw), s = Math.sin(t.yaw); let i = 0; const seg = (a, b) => { p.setXYZ(i++, ...a); p.setXYZ(i++, ...b); }, wp = (x, z, y) => [team.position.x + x * c + z * s, y + t.bump(t.z + z), t.z - x * s + z * c], m2 = wp(0, 2.75, .5), m1 = wp(0, 1.2, .55);
@@ -268,8 +269,8 @@
 
     /* ---------- olay sahneleri ---------- */
     let olay = null;
-    function ayi() {
-      const g = new T.Group(), c = cfg.buzdagi || cfg.ev === 'istasyon' ? 0xf3efe4 : 0x5a3c28, d = cfg.buzdagi || cfg.ev === 'istasyon' ? 0xe0d8c6 : 0x7d5a40;
+    function ayi(kutup = cfg.buzdagi || cfg.ev === 'istasyon') {
+      const g = new T.Group(), c = kutup ? 0xf3efe4 : 0x5a3c28, d = kutup ? 0xe0d8c6 : 0x7d5a40;
       g.add(ball(.75, .8, 1.15, c, 0, 1.25, .2), ball(.68, .75, .65, c, 0, 1.4, -.6)); const h = new T.Group(); h.position.set(0, 1.75, -1.25); h.add(ball(.42, .4, .42, c, 0, 0, 0), ball(.22, .18, .28, d, 0, -.1, -.36), ball(.09, .07, .07, 0x111111, 0, -.02, -.62)); [-1, 1].forEach(s => h.add(ball(.14, .15, .08, c, .3 * s, .35, .05), ball(.05, .055, .04, 0x111111, .16 * s, .1, -.38))); g.add(h);
       g.legs = [[-.42, -.6], [.42, -.6], [-.42, .8], [.42, .8]].map(([x, z]) => { const l = new T.Group(); l.position.set(x, .95, z); l.add(cyl(.24, .22, .85, c, 0, -.4, 0), ball(.25, .14, .3, c, 0, -.82, -.06)); g.add(l); return l; }); g.head = h; return g;
     }
@@ -293,6 +294,23 @@
     }
     function olayBitir() { if (olay) sil(olay.g); olay = null; }
 
+    /* ---------- yabani hayvanlar ---------- */
+    const hayvanlar = [];
+    function geyik(b) {
+      const g = new T.Group(), a = 0x8a6242, k = 0xe9dcc6; g.add(ball(.36, .42, .8, a, 0, 1.45, .1), ball(.3, .36, .3, a, 0, 1.5, -.5), ball(.26, .2, .5, k, 0, 1.2, .1), ball(.12, .16, .08, 0xffffff, 0, 1.6, .9)); const by = cyl(.13, .2, .8, k, 0, 1.95, -.78, 10); by.rotation.x = -.5; g.add(by);
+      const h = new T.Group(); h.position.set(0, 2.38, -.98); h.add(ball(.15, .15, .2, a, 0, 0, 0), ball(.09, .085, .18, a, 0, -.05, -.22), ball(.045, .04, .04, 0x15181b, 0, -.04, -.39)); [-1, 1].forEach(s => { h.add(ball(.03, .035, .025, 0x15181b, .13 * s, .04, -.08)); const e = ball(.05, .04, .14, a, .2 * s, .08, .06); e.rotation.y = -s * 1; h.add(e); if (b) { const v = 0xcbb493, m = cyl(.022, .035, .75, v, .2 * s, .45, .08, 6); m.rotation.z = -s * .45; h.add(m); [[.3, .55, .5], [.4, .75, .42], [.18, .4, .34]].forEach(q => { const c = cyl(.014, .024, q[2], v, q[0] * s, q[1], -.06, 5); c.rotation.set(-.6, 0, -s * .15); h.add(c); }); } }); g.add(h); g.head = h;
+      g.legs = [[-.2, -.5], [.2, -.5], [-.2, .62], [.2, .62]].map(([x, z]) => { const l = new T.Group(); l.position.set(x, 1.2, z); l.add(cyl(.075, .05, 1.1, a, 0, -.52, 0, 8), ball(.065, .06, .09, 0x2b211b, 0, -1.1, -.02)); g.add(l); return l; }); g.scale.setScalar(b ? 1.08 : .92); return g;
+    }
+    function tavsan() { const g = new T.Group(), a = 0xf6f3ee; g.add(ball(.16, .17, .25, a, 0, .24, 0), ball(.12, .12, .13, a, 0, .42, -.22), ball(.07, .07, .07, 0xffffff, 0, .28, .25)); [-1, 1].forEach(s => { const e = ball(.03, .16, .025, a, .05 * s, .62, -.16); e.rotation.x = .35; g.add(e, ball(.018, .02, .015, 0x111111, .08 * s, .45, -.31)); }); g.legs = []; return g; }
+    function hayvan(tip, n = 0) {
+      const g = tip === 'geyik' ? geyik(n % 2 === 0) : tip === 'tavsan' ? tavsan() : tip === 'ayi' ? ayi(n > 0) : dog({ a: 0xd9712c, b: 0xffffff, m: 0xffffff, k: 1, s: .72 }); if (tip === 'tilki') g.ud.kos.visible = false; S.add(g); const o = { g, tip, run: 1, f: n * 1.7, sil() { const i = hayvanlar.indexOf(o); if (i >= 0) hayvanlar.splice(i, 1); sil(g); } }; hayvanlar.push(o); return o;
+    }
+    function hayvanGun(dt) {
+      for (const o of hayvanlar) { const g = o.g; o.f += dt * (o.tip === 'ayi' ? 12 : o.tip === 'geyik' ? 8 : 15) * Math.max(.2, o.run);
+        if (o.tip === 'tilki') dogPoz(g, o.run, 0, 1, 0, 0); else if (o.tip === 'tavsan') g.position.y = Math.abs(Math.sin(o.f * .6)) * .45 * o.run;
+        else { g.legs.forEach((l, i) => { l.rotation.x = Math.sin(o.f + (o.tip === 'ayi' ? (i > 1 ? 2.3 : 0) + (i % 2) * .4 : (i === 0 || i === 3 ? 0 : 3.14))) * (o.tip === 'ayi' ? .85 : .5) * o.run; }); if (o.tip === 'ayi') { g.position.y = Math.abs(Math.sin(o.f * .5)) * .16 * o.run; g.rotation.x = Math.sin(o.f) * .05 * o.run; } g.head.rotation.x = Math.sin(o.f * .5) * .08; } }
+    }
+
     /* ---------- dağ evi ---------- */
     let ev = null, mod = 'yol', oturma = 'bahce'; const EVX = 1000;
     function sandalye(c) { const g = new T.Group(); g.add(box(.62, .07, .6, c, 0, .5, 0), box(.62, .75, .07, c, 0, .9, .3)); [[-.26, -.25], [.26, -.25], [-.26, .27], [.26, .27]].forEach(p => g.add(box(.07, .5, .07, c, p[0], .25, p[1]))); return g; }
@@ -308,6 +326,8 @@
       const at1 = ates(1); at1.position.set(3, 0, -1.6); at1.scale.setScalar(1.3); b.add(at1); ev.ates.push(at1);
       [[4.6, -1.6, 1.35], [3.3, .3, .2], [1.6, -2.4, -1.9]].forEach((p, i) => { const k = kisiler[i]; if (!k) return; const s = sandalye(0x5f3b22); s.position.set(p[0], 0, p[1]); s.rotation.y = p[2]; b.add(s); const h = insan(k); kos(h, p[0], 0, p[1], p[2]); b.attach(h); const t = sprite(k.ad, { bg: k.css, fg: '#fff', h: .3 }); t.position.y = 2.1; h.add(t); (ev.misafir[i] ||= []).push(h); });
       for (let i = 0; i < 4; i++) { const d = dog(IRK[cfg.irk]); d.ud.kos.visible = false; d.position.set(-3.6 + i * .95, 0, -2.1 + (i % 2) * 1.2); d.rotation.y = .5 - i * .5; b.add(d); ev.kopek.push(d); }
+      /* veteriner */
+      const vt = insan({ renk: 0xf3f6f7, atki: 0x2f9e8f }); vt.goz.visible = false; vt.at.visible = false; vt.position.set(-2.9, 0, .55); vt.rotation.y = .25; vt.arms.forEach(a => { a.rotation.x = 1.1; }); vt.add(box(.07, .24, .02, 0xd9322b, .13, 1.12, -.29), box(.24, .07, .02, 0xd9322b, .13, 1.12, -.29)); const cnt = new T.Group(); cnt.add(box(.55, .36, .3, 0xffffff, 0, .2, 0), box(.07, .22, .02, 0xd9322b, 0, .2, -.16), box(.22, .07, .02, 0xd9322b, 0, .2, -.16)); cnt.position.set(-3.6, .04, .5); b.add(vt, cnt); ev.vet = vt; const vy = sprite('Veteriner', { bg: '#2f9e8f', fg: '#fff', h: .3 }); vy.position.y = 2.15; vt.add(vy);
       for (let i = 0; i < 22; i++) { const u = i / 21, l = ball(.06, .07, .06, M(0xffe2a0, { emissive: 0xffb347, emissiveIntensity: 2.2 }), -5.4 + u * 10.8, 2.9 - Math.sin(u * Math.PI * 3) * Math.sin(u * Math.PI * 3) * .4, -3.5); b.add(l); } [-5.4, -1.8, 1.8, 5.4].forEach(x => b.add(cyl(.05, .06, 2.9, 0x6b4630, x, 1.45, -3.5)));
       for (let i = 0; i < 16; i++) { const t = new T.Mesh(camGeo, VC); t.userData.ort = 1; t.castShadow = true; const s = i % 2 ? 1 : -1; t.position.set(s * (8 + hash(i, 8) * 16), -.3, -6 - hash(i, 9) * 30); t.scale.setScalar(.9 + hash(i, 5) * .9); g.add(t); }
       const tepe = mesh(yigin, bankM, 0, -5.8, -26, 0); tepe.userData.ort = 1; tepe.scale.set(60, 5, 20); g.add(tepe);
@@ -373,13 +393,14 @@
     }
 
     /* ---------- kamera ---------- */
-    const ayar = { kalite: 2, kar: 1 }, kul = { yaw: 0, pitch: 0, zoom: 1 }, V = new T.Vector3(), L = new T.Vector3(), O = new T.Vector3(), SP = new T.Spherical(), H = new T.Vector3(), P = new T.Vector3(0, 6, 12); let kes = true, W = 0, Hh = 0, last = performance.now(), pay = [0, 0], payN = [0, 0], orbit = 0, kapak = true, sefer = 0;
-    const oda = () => { if (mod !== 'ev') return null; const x = EVX; if (oturma === 'bahce') return [[x + .35, 1.35, -4], [1.2, .75, 6.3]]; if (oturma === 'cam') return [[x + 60 - 1, 1.45, -3.2], [1.35, .45, 4.7]]; return [[x + 60 + 2.7, .95, -.7], [-2.3, 1.25, 4.9]]; };
+    const ayar = { kalite: 2, kar: 1 }, kul = { yaw: 0, pitch: 0, zoom: 1 }, V = new T.Vector3(), L = new T.Vector3(), O = new T.Vector3(), SP = new T.Spherical(), H = new T.Vector3(), P = new T.Vector3(0, 6, 12); let kov = false, kes = true, W = 0, Hh = 0, last = performance.now(), pay = [0, 0], payN = [0, 0], orbit = 0, kapak = true, sefer = 0;
+    const oda = () => { if (mod !== 'ev') return null; const x = EVX; if (oturma === 'bahce') return [[x + .35, 1.35, -4], [1.2, .75, 6.3]]; if (oturma === 'vet') return [[x - 2.7, .85, .1], [.5, 1.25, -3.3]]; if (oturma === 'cam') return [[x + 60 - 1, 1.45, -3.2], [1.35, .45, 4.7]]; return [[x + 60 + 2.7, .95, -.7], [-2.3, 1.25, 4.9]]; };
     function kamera(dt) {
       const wide = cam.aspect > 1.1; let o = oda();
       if (o) { H.set(...o[0]); O.set(...o[1]); }
       else if (kapak) { const a = .72 + Math.sin(tnow * .14) * .12, u = wide ? 1 : 1.5; H.set(ben.sx, 1.45, ben.z + 1.7); O.set(Math.sin(a) * -9 * u, 1.3 * u, -Math.cos(a) * 8 * u); }
       else if (ben.sev) { orbit += dt * .22; H.set(ben.sx, 1.2, ben.z + 2.3); O.set(Math.sin(orbit - .8) * 7.6, 2, -Math.cos(orbit - .8) * 8.4); }
+      else if (kov) { orbit = 0; H.set(ben.sx * .6, 1.6, ben.z + 2.5); O.set(-2.5, 5.2, wide ? 18 : 20); }
       else { orbit = 0; H.set(ben.sx * .7, gec ? 1.6 : 2.3, ben.z - (gec ? 4 : 4)); O.set(wide ? -.6 : 0, (gec ? 4.8 : 2.4) * (wide ? 1 : 1.15), (gec ? 15.5 : 15.6) * (wide ? 1 : 1.12)); if (ben.run > 1) O.z *= 1.12; }
       SP.setFromVector3(O); const ic = mod === 'ev'; SP.theta += ic ? Math.max(-1.1, Math.min(1.1, kul.yaw)) : kul.yaw; SP.phi = Math.max(.25, Math.min(1.56, SP.phi - kul.pitch)); SP.radius *= ic ? Math.max(.5, Math.min(1.12, kul.zoom)) : kul.zoom; O.setFromSpherical(SP); V.copy(H).add(O); if (V.y < .5) V.y = .5;
       const k = kes ? 1 : Math.min(1, dt * 5), kz = kes || !ic && !kapak && !ben.sev ? 1 : k; kes = false; const dz = V.z - P.z;
@@ -391,20 +412,20 @@
     let ofz = 12, tik = null, dogaZ = 0;
     function boyut() { const w = canvas.clientWidth, h = canvas.clientHeight; if (w && h && (w !== W || h !== Hh)) { W = w; Hh = h; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); karM.uniforms.px.value = h * R.getPixelRatio(); } }
     function frame(dt) {
-      tnow += dt; boyut(); if (tik) tik(dt);
+      tnow += dt; boyut(); if (tik) tik(dt); hayvanGun(dt);
       for (const t of [...tweens]) { t.t += dt * 1000 * speed; const k = Math.min(1, t.t / t.ms); t.f(k); if (k >= 1) { const i = tweens.indexOf(t); if (i >= 0) tweens.splice(i, 1); t.ok(); } }
       gun.f += (gun.sis - gun.f) * Math.min(1, dt * .8); hava(dt);
-      const ic = mod === 'ev', fx = ic ? EVX + (oturma === 'bahce' ? 0 : 60) : 0, fz = ic ? 0 : ben.z;
+      const ic = mod === 'ev', fx = ic ? EVX + (oturma === 'bahce' || oturma === 'vet' ? 0 : 60) : 0, fz = ic ? 0 : ben.z;
       ben.guncel(dt, speed); rakip.forEach(r => { r.gor(!ic && Math.abs(r.z - ben.z) < 170 && !kapak); if (r.sled.visible) r.guncel(dt, 1); });
       if (!ic) { dogaGun(fz); evler.forEach(e => { if (e.position.z > fz + 25) e.position.z -= 252; if (e.position.z < fz - 260) e.position.z += 252; }); }
       yer.position.set(fx, -.05, Math.round((fz - 110) / 5) * 5); yol.visible = !ic; yol.position.z = fz - 95; yolM.map && (yolM.map.offset.y = -(fz - 95) / 15 % 1);
-      if (dag) dag.position.set(ic ? fx : ben.sx * .3, 0, fz); sky.position.set(fx, 0, fz); karM.uniforms.c.value.set(fx, 0, ic ? (oturma === 'bahce' ? 2 : -16) : fz + 12);
+      if (dag) dag.position.set(ic ? fx : ben.sx * .3, 0, fz); sky.position.set(fx, 0, fz); karM.uniforms.c.value.set(fx, 0, ic ? (oturma === 'bahce' || oturma === 'vet' ? 2 : -16) : fz + 12);
       const v = cfg.vir * .0011, e = cfg.egim * .0007, s = -ben.z; const bx = ic || kapak || gec && ben.sev ? 0 : Math.sin(s * .0063) * v + Math.sin(s * .0021 + 1) * v * .6, by = ic || kapak ? 0 : Math.sin(s * .0047 + 2) * e - .00022; const bk = Math.min(1, dt * 1.6), da = gec ? .35 : 1; BND.value.x += (bx * da - BND.value.x) * bk; BND.value.y += (by * da - BND.value.y) * bk;
       Object.values(cells).forEach((c, i) => { if (c.bob) { c.bob.position.y = .75 + Math.sin(tnow * 2.5 + i) * .1; c.bob.rotation.y = tnow * .8 + i; } }); esyalar.forEach(q => { if (q.g.don) q.g.don.rotation.y = tnow * 3 + q.s; });
       if (olay) { olay.a.forEach((d, i) => { if (olay.tip === 'kurt') dogPoz(d, d.kos ? 1.2 : 0, 0, 1, 0, 0), d.ud.tail.rotation.x = .9; if (olay.tip === 'ayi') { d.legs.forEach((l, j) => { l.rotation.x = d.yuru ? Math.sin(tnow * 6 + (j % 3 ? 3.1 : 0)) * .4 : 0; }); d.head.rotation.set(Math.sin(tnow * 1.4) * .1, Math.sin(tnow * .8) * .25, 0); } }); }
       [...(ev && ic ? ev.ates : []), ...(olay?.ates ? [olay.ates] : [])].forEach(a => { a.al.forEach((m, i) => { m.scale.set(a.guc * (1 + Math.sin(tnow * 11 + i * 2) * .14), a.guc * (1 + Math.sin(tnow * 14 + i) * .2) + .001, a.guc); m.rotation.y = tnow * (2 + i); }); });
       /* ışık sayısı hep aynı kalır; yoksa gölgelendiriciler yeniden derlenir ve oyun takılır */
-      const at = olay?.ates || (ic && ev && oturma === 'bahce' ? ev.ates[0] : null); if (at) { at.getWorldPosition(alev.position); alev.position.y += 1.1; alev.intensity = at.guc * (22 + Math.sin(tnow * 17) * 5); } else if (ic && ev) { alev.position.set(EVX + 63.4, 1, -.9); alev.intensity = 15 + Math.sin(tnow * 13) * 3; } else alev.intensity = 0; lamba.intensity = ic && oturma !== 'bahce' ? 14 : 0;
+      const at = olay?.ates || (ic && ev && (oturma === 'bahce' || oturma === 'vet') ? ev.ates[0] : null); if (at) { at.getWorldPosition(alev.position); alev.position.y += 1.1; alev.intensity = at.guc * (22 + Math.sin(tnow * 17) * 5); } else if (ic && ev) { alev.position.set(EVX + 63.4, 1, -.9); alev.intensity = 15 + Math.sin(tnow * 13) * 3; } else alev.intensity = 0; lamba.intensity = ic && oturma !== 'bahce' && oturma !== 'vet' ? 14 : 0;
       if (ev && ic) { ev.kopek.forEach(d => dogPoz(d, 0, 1, 1, 0, .04)); ev.misafir.forEach((l, i) => l.forEach(h => { h.arms[1].rotation.x = 1.25 + Math.max(0, Math.sin(tnow * .7 + i * 2)) * .75; h.hd.rotation.y = Math.sin(tnow * .5 + i * 2) * .35; })); [ev.ben1, ev.ben2].forEach(h => { h.arms[1].rotation.x = 1.25 + Math.max(0, Math.sin(tnow * .6)) * .75; }); if (Math.random() < dt * 9) { ev.buhar[Math.floor(Math.random() * ev.buhar.length)].getWorldPosition(H); H.y += .12; if (Math.abs(H.x - fx) < 12) buhar(H); } }
       if (!ic && evler.length && Math.random() < dt * 3) { const q = evler[Math.floor(Math.random() * 6)]; if (cfg.ev !== 'iglo' && cfg.ev !== 'yurt') { buhar(H.set(q.position.x, 4.9, q.position.z), 1); } }
       [ben, ...rakip].forEach(t => { if (t.run && t.sled.visible && Math.random() < dt * (t === ben ? 30 : 8) * (ayar.kalite ? 1 : .3)) burst(t.sx + (Math.random() < .5 ? -.42 : .42), .08 + t.jy, t.z + 5.7, 0xffffff, 1, 1.2); });
@@ -431,7 +452,7 @@
     ['pointerup', 'pointercancel'].forEach(n => canvas.addEventListener(n, e => { pt.delete(e.pointerId); ay = 0; })); canvas.addEventListener('wheel', e => { e.preventDefault(); yakin(Math.exp(e.deltaY * .001)); }, { passive: false });
     function bak(y, p) { kul.yaw += y; if (Math.abs(kul.yaw) > Math.PI) kul.yaw -= Math.sign(kul.yaw) * Math.PI * 2; kul.pitch = Math.max(-.5, Math.min(1, kul.pitch + p)); } function yakin(k) { kul.zoom = Math.max(.4, Math.min(2.6, kul.zoom * k)); } function sifirBak() { Object.assign(kul, { yaw: 0, pitch: 0, zoom: 1 }); }
 
-    function etap(i, ad) { cfg = Object.assign({}, YER[i], { ad }); [yolM, yerM].forEach((m, k) => { m.color.set(k ? cfg.kar : cfg.yol); }); bankM.color.set(cfg.kar); yolM.map = kum[cfg.buz ? 1 : 0]; yolM.map.repeat.set(1, 260 / 15); yolM.roughness = cfg.buz ? .25 : .92; yolM.metalness = cfg.buz ? .08 : 0; yolM.needsUpdate = true; dagKur(cfg, i + 1); evKur(); Object.assign(ben, { x: 0, sx: 0, z: 0, yaw: 0, run: 0, lie: 0, jy: 0, sev: 0, bumps: [], shake: 0 }); gecitBitir(); olayBitir(); mod = 'yol'; if (fin) { sil(fin); fin = null; } dogaKur(0); kes = true; ofz = 12; }
+    function etap(i, ad) { cfg = Object.assign({}, YER[i], { ad }); [yolM, yerM].forEach((m, k) => { m.color.set(k ? cfg.kar : cfg.yol); }); bankM.color.set(cfg.kar); yolM.map = kum[cfg.buz ? 1 : 0]; yolM.map.repeat.set(1, 260 / 15); yolM.roughness = cfg.buz ? .25 : .92; yolM.metalness = cfg.buz ? .08 : 0; yolM.needsUpdate = true; dagKur(cfg, i + 1); evKur(); Object.assign(ben, { x: 0, sx: 0, z: 0, yaw: 0, run: 0, lie: 0, jy: 0, sev: 0, bumps: [], shake: 0 }); gecitBitir(); olayBitir(); hayvanlar.slice().forEach(h => h.sil()); kov = false; mod = 'yol'; if (fin) { sil(fin); fin = null; } dogaKur(0); kes = true; ofz = 12; }
     function git(z) { ben.z = z; dogaKur(z); evler.forEach((e, i) => { e.position.z = z - i * 42 - 20; }); kes = true; }
     function kalite(k) { ayar.kalite = k; R.setPixelRatio(Math.min(devicePixelRatio || 1, [.8, 1.25, 2][k])); W = 0; R.shadowMap.enabled = k > 0; sun.castShadow = k > 0; const b = k === 2 ? 2048 : 1024; if (sun.shadow.mapSize.x !== b) { sun.shadow.mapSize.set(b, b); sun.shadow.map?.dispose(); sun.shadow.map = null; } [VC, bankM, yolM, yerM, ...Object.values(mats)].forEach(m => { m.needsUpdate = true; }); doga.forEach((d, i) => { if (i < 2) d.m.count = Math.round(d.a.length * [.4, .75, 1][k]); }); }
     kalite(2);
@@ -440,6 +461,9 @@
       takim(i) { ben.kopek([0, 1, 2, 3].map(() => ({ q: IRK[i] }))); }, kizak(q) { const e = ben; e.sil(); ben = Takim({ renk: 0xd9322b, atki: 0xf4c542, ...q }); Object.assign(ben, { x: e.x, z: e.z, sx: e.sx }); },
       rakipler(l) { rakip.forEach(r => r.sil()); rakip = l.map(q => { const t = Takim(q); t.kopek([0, 1].map(() => ({ q: IRK[q.irk] }))); return t; }); return rakip; },
       ev(k) { evKurIc(k); mod = 'ev'; kes = true; }, evOtur(o) { oturma = o; const q = ev?.yer[o]; if (q) { ev.ben2.position.set(q[0], q[1], q[2]); ev.ben2.rotation.y = q[3]; } kes = true; sifirBak(); }, evMisafir(i, v) { ev?.misafir[i]?.forEach(h => { h.visible = v; }); }, evCik() { mod = 'yol'; kes = true; sifirBak(); if (ev) { sil(ev.g); ev = null; } },
+      hayvan, kovala(v) { kov = v; },
+      hasta(l) { ben.dogs.forEach((d, i) => { const h = l.includes(i); d.ud.hasta = h; if (h && !d.ud.im) { const s = sprite('Hasta', { bg: '#d9322b', fg: '#fff', h: .34 }); s.position.set(i % 2 ? .3 : -.3, 1.85, -.2); d.add(s); d.ud.im = s; } if (d.ud.im) d.ud.im.visible = h; }); },
+      evHasta(l) { ev?.kopek.slice(0, 4).forEach((d, i) => { d.ud.hasta = l.includes(i); }); }, iyiles() { for (let i = 0; i < 3; i++) setTimeout(() => burst(EVX - 2.4 + i * .5, 1, -1.6, [0xe4637a, 0x8fe08a, 0xffffff], 14, 3), i * 220); },
       sevin(v) { ben.sev = v ? 1 : 0; ben.run = 0; if (v) for (let i = 0; i < 4; i++) setTimeout(() => burst(ben.x + (i - 1.5) * 3, 3, ben.z - 1, [0xd9322b, 0xf4c542, 0x39b8a6, 0xffffff], 26, 5), i * 260); },
       setKapak(v) { kapak = v; kes = true; sefer = v ? 0 : 1; }, setPay(x, y) { payN = [x, y]; }, setHiz: s => { speed = s; }, setTik: f => { tik = f; }, setTikla: f => { tikF = f; }, neresi, ekran, frame, setOto: v => { oto = v; }, IRK, YER, LANE, laneX, CELL,
     };

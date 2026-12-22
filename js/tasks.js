@@ -276,6 +276,21 @@
     eksik('Isı modeli', 'Model her odunun 6 derece ısıttığını öğrendi. 3 odunla ısıyı tahmin et.', 'def tahmin(odun):\n    return ilk + 6 * ___\n\nates_yak(tahmin(3))\n', 'def tahmin(odun):\n    return ilk + 6 * odun\n\nates_yak(tahmin(3))', 'Tahmin odun sayısına bağlı olmalı.', 'Boşluğa parametrenin adını yaz.', { p: ['ilk = -10', 'ilk = 2'], f: ['ates_yak'], x: 'print(tahmin(5))' })],
   ];
 
+  /* Ayı yetişince kaçış görevleri: düzeye göre */
+  const KACIS = [
+    yaz('Ayı yetişti!', 'Önce yem_at() ile ayıyı oyala, sonra kos() ile uzaklaş.', '', 'yem_at()\nkos()', 'İki komut, iki satır.', 'yem_at() üstte, kos() altta.', { f: ['yem_at', 'kos'] }),
+    yaz('Ayı yetişti!', 'Döngüyle 3 kez yem_at() çalıştır, döngü bitince bir kez kos().', '', 'for i in range(3):\n    yem_at()\nkos()', 'kos() döngünün dışında olmalı.', 'for i in range(3): altında yem_at(); en solda kos()', { f: ['yem_at', 'kos'], n: [['For', 'for döngüsü kullanmalısın.']] }),
+    yaz('Ayı yetişti!', 'kac(n) fonksiyonu yaz: n kez yem_at(), sonra bir kez kos() çalıştırsın. Ardından kac(2) ile çağır.', '', 'def kac(n):\n    for i in range(n):\n        yem_at()\n    kos()\n\nkac(2)', 'Fonksiyonun içinde for i in range(n): olmalı.', 'kos() fonksiyonun içinde ama döngünün dışında.', { f: ['yem_at', 'kos'], x: 'kac(1)' }),
+    yaz('Ayı yetişti!', 'Ayının hizlar listesindeki ortalama hızı 20\'den büyükse yem_at(), değilse kos() çalışsın.', '', 'if sum(hizlar) / len(hizlar) > 20:\n    yem_at()\nelse:\n    kos()', 'Ortalama: sum / len', 'if sum(hizlar) / len(hizlar) > 20:', { p: ['hizlar = [25, 30, 18]', 'hizlar = [12, 20]'], f: ['yem_at', 'kos'] }),
+  ];
+  /* Paran yetmezse veterinere kodla ödeme */
+  const VET = [
+    yaz('Veterinere yardım', 'Köpeğin iyileşmesi için önce muayene(), sonra ilac() çalıştır.', '', 'muayene()\nilac()', 'İki komut, iki satır.', 'muayene() üstte olmalı.', { f: ['muayene', 'ilac'] }),
+    yaz('Veterinere yardım', 'hastalar listesindeki her köpek için ilac(kopek) çalıştır.', '', 'for kopek in hastalar:\n    ilac(kopek)', 'Listeyi for ile gez.', 'for kopek in hastalar: altında ilac(kopek)', { p: ['hastalar = ["Duman", "Pamuk"]', 'hastalar = ["Boncuk"]'], f: ['ilac'] }),
+    yaz('Veterinere yardım', 'doz(kilo) fonksiyonu yaz: her 10 kilo için 1 ilaç döndürsün (tam bölme).', '', 'def doz(kilo):\n    return kilo // 10', 'Tam bölme işareti //', 'return kilo // 10', { x: 'print(doz(30), doz(45))' }),
+    yaz('Veterinere yardım', 'atesler listesinde 39\'dan büyük olanları hastalık say. Her biri için ilac(a) çalıştır.', '', 'for a in atesler:\n    if a > 39:\n        ilac(a)', 'Döngünün içine bir if gerekir.', 'for a in atesler: içinde if a > 39: içinde ilac(a)', { p: ['atesler = [38, 40, 41]', 'atesler = [39, 42]'], f: ['ilac'] }),
+  ];
+
   /* ---------- denetim ---------- */
   function calis(t, kod, pre, ev) {
     const out = [], fns = {}; let line = 0;
@@ -299,5 +314,5 @@
     const seen = new Set(); MiniPy.walk(MiniPy.parse(kod), n => seen.add(n.n)); const miss = (t.n || []).find(q => q[1] && !seen.has(q[0]));
     return miss ? { ok: false, ev: ilk, msg: 'Sonuç doğru ama ' + miss[1] } : { ok: true, ev: ilk };
   }
-  Object.assign(root.PK, { MOD, ETAP, ATES, sina });
+  Object.assign(root.PK, { MOD, ETAP, ATES, KACIS, VET, sina });
 })(typeof window === 'undefined' ? globalThis : window);
