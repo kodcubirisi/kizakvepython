@@ -1,0 +1,81 @@
+/* PyKızak – her bölümün başındaki üç adımlık ders ve konunun kuralı.
+   kural: ilk ipucunda gösterilir. ders: 1 örneği çalıştır, 2 boşluğu doldur, 3 kendin yaz. */
+(function (root) {
+  'use strict';
+  const D = (kural, kalip, o, e, y) => ({ kural, kalip, ders: [
+    { t: 'ornek', b: o[0], s: o[1], k: o[2], c: o[2], h: ['Bu adımda kod hazır. Yalnızca Çalıştır düğmesine bas.', 'Çalışan satırın rengini ve ekran çıktısını izle.'] },
+    { t: 'eksik', b: e[0], s: e[1], k: e[2], c: e[3], h: [e[4], e[5]] },
+    { t: 'yaz', b: y[0], s: y[1], k: y[2], c: y[3], h: [y[4], y[5]], ...y[6] } ] });
+  const DERS = [
+    /* ---- Acemi ---- */
+    D('Ekrana yazı yazdırmak için print kullanılır. Yazı tırnak içinde, hepsi parantez içinde olur.', 'print("yazılacak metin")',
+      ['İlk Python kodun', 'print() parantezin içindekini ekrana yazar. Çalıştır\'a bas ve ekran çıktısına bak.', 'print("Merhaba kızakçı")'],
+      ['Tırnakların içi', 'Ekrana Boncuk yazdırmak için boşluğu doldur.', 'print("___")', 'print("Boncuk")', 'Boşluk zaten tırnakların içinde.', 'Yalnızca Boncuk yaz, B büyük olsun.'],
+      ['Şimdi sen yaz', 'Ekrana Yola çıkıyoruz yazdır.', '', 'print("Yola çıkıyoruz")', 'print yaz, parantez aç, tırnak aç.', 'print("Yola çıkıyoruz")']),
+    D('Değişken oluşturmak için adını yaz, = koy, sonra değeri yaz. Adı sonra tırnaksız kullan.', 'ad = değer\nprint(ad)',
+      ['Değişken bir kutudur', 'İlk satır yas kutusuna 4 koyar, ikinci satır kutudakini yazdırır. Değişkenler bölümünde izle.', 'yas = 4\nprint(yas)'],
+      ['Kutuya değer koy', 'kutu değişkenine 7 koy.', 'kutu = ___\nprint(kutu)', 'kutu = 7\nprint(kutu)', '= işaretinin sağına değer gelir.', 'Boşluğa 7 yaz.'],
+      ['Kendi değişkenin', 'hiz adında bir değişken oluştur, içine 20 koy ve değişkeni yazdır.', '', 'hiz = 20\nprint(hiz)', 'İlk satır hiz = 20', 'İkinci satır print(hiz), tırnak yok.', { x: 'print(hiz)' }]),
+    D('Toplama +, çıkarma -, çarpma *, bölme /, tam bölme //, kalan %. Yazının içine değişken koymak için f"..." ve { } kullan.', 'sonuc = 5 * 3\nprint(f"Sonuç {sonuc}")',
+      ['Python hesap yapar', 'Üç kutunun her biri 5 kilo. Python çarpıp sonucu yazının içine koyuyor.', 'kilo = 3 * 5\nprint(f"Toplam {kilo} kg")'],
+      ['Doğru işlem', '8 mamadan 3 tanesi yendi. Kalanı bul.', 'kalan = 8 ___ 3\nprint(kalan)', 'kalan = 8 - 3\nprint(kalan)', 'Azalma varsa hangi işlem yapılır?', 'Eksi işareti: -'],
+      ['Hesabı sen yap', '4 köpeğin her birine 2 mama düşecek. Çarpımı mama değişkenine koy ve yazdır.', '', 'mama = 4 * 2\nprint(mama)', 'Çarpma işareti yıldızdır.', 'mama = 4 * 2 yaz, sonra print(mama)', { x: 'print(mama)' }]),
+    D('if satırının sonunda iki nokta olur. Altındaki satırlar 4 boşluk içeriden yazılır. Eşit mi diye == ile sorulur.', 'if koşul:\n    doğruysa yapılacak\nelse:\n    yanlışsa yapılacak',
+      ['Python karar veriyor', 'sicaklik 0\'dan küçük olduğu için if\'in altı çalışır. Hangi satırların atlandığına bak.', 'sicaklik = -5\nif sicaklik < 0:\n    print("Buz var")\nelse:\n    print("Yol açık")'],
+      ['Koşulu tamamla', 'Mama 0\'a eşitse uyarı yazılsın.', 'mama = 0\nif mama ___ 0:\n    print("Mama bitti")', 'mama = 0\nif mama == 0:\n    print("Mama bitti")', 'Eşit mi diye soruyoruz, değer vermiyoruz.', 'İki eşittir: =='],
+      ['Kararı sen yaz', 'yol "buz" ise yavaş, değilse hızlı yazdır.', '', 'if yol == "buz":\n    print("yavaş")\nelse:\n    print("hızlı")', 'if yol == "buz": ile başla.', 'print("yavaş") 4 boşluk içeride; else: en solda; print("hızlı") yine içeride.', { p: ['yol = "buz"', 'yol = "kar"'] }]),
+    /* ---- Orta ---- */
+    D('for döngüsü altındaki satırları tekrarlar. range(n), n kez döner ve 0\'dan başlar.', 'for i in range(3):\n    tekrarlanacak satır',
+      ['Döngü nedir?', 'Tek print üç kez çalışıyor. i değişkeninin 0, 1, 2 oluşunu izle.', 'for i in range(3):\n    print("Tur", i)'],
+      ['Kaç kez?', 'Hav yazısı 4 kez yazılsın.', 'for i in range(___):\n    print("Hav")', 'for i in range(4):\n    print("Hav")', 'range içindeki sayı tur sayısıdır.', '4'],
+      ['Döngüyü sen kur', 'for ile 5 kez Koş yazdır.', '', 'for i in range(5):\n    print("Koş")', 'for i in range(5): ile başla.', 'Alt satıra 4 boşluk içeriden print("Koş") yaz.', { n: [['For', 'for döngüsü kullanmalısın.']] }]),
+    D('İkiden fazla seçenek için if ile else arasına elif yazılır. and "ve", or "veya" demektir.', 'if a > 10 and b < 5:\n    ...\nelif a > 10:\n    ...\nelse:\n    ...',
+      ['Üç seçenekli karar', 'Python koşulları sırayla dener ve ilk doğru olanda durur.', 'puan = 60\nif puan > 80:\n    print("Altın")\nelif puan > 50:\n    print("Gümüş")\nelse:\n    print("Bronz")'],
+      ['Aradaki seçenek', 'İkinci koşulun başındaki sözcüğü yaz.', 'ruzgar = 40\nif ruzgar > 70:\n    print("Dur")\n___ ruzgar > 30:\n    print("Yavaş")\nelse:\n    print("Hızlı")', 'ruzgar = 40\nif ruzgar > 70:\n    print("Dur")\nelif ruzgar > 30:\n    print("Yavaş")\nelse:\n    print("Hızlı")', 'else ile if sözcüklerinin kısaltılmışı.', 'elif'],
+      ['İki koşul birden', 'enerji 50\'den büyük ve hava "açık" ise Yarış, değilse Bekle yazdır.', '', 'if enerji > 50 and hava == "açık":\n    print("Yarış")\nelse:\n    print("Bekle")', 'İki koşulu and ile bağla.', 'if enerji > 50 and hava == "açık":', { p: ['enerji = 80\nhava = "açık"', 'enerji = 80\nhava = "sis"', 'enerji = 20\nhava = "açık"'] }]),
+    D('Liste köşeli parantezle yazılır, sıra 0\'dan başlar. append ekler, len uzunluğu verir, for ile tek tek gezilir.', 'liste = ["a", "b"]\nliste.append("c")\nprint(liste[0], len(liste))',
+      ['Birçok değer, tek ad', 'Takım listesinin ilk elemanı takim[0]. Listeyi for ile de geziyoruz.', 'takim = ["Boncuk", "Duman"]\nprint(takim[0])\nfor k in takim:\n    print("Koş", k)'],
+      ['Sıra numarası', 'Ekrana Pamuk yazdır. Saymaya 0\'dan başla.', 'takim = ["Boncuk", "Duman", "Pamuk"]\nprint(takim[___])', 'takim = ["Boncuk", "Duman", "Pamuk"]\nprint(takim[2])', 'Boncuk 0, Duman 1 numara.', '2'],
+      ['Listeye ekle', 'canta listesine "fener" ekle ve listeyi yazdır.', 'canta = ["ip"]\n', 'canta = ["ip"]\ncanta.append("fener")\nprint(canta)', 'Sona ekleyen komut append.', 'canta.append("fener") yaz, sonra print(canta)']),
+    D('while, koşul doğru olduğu sürece döner. İçeride koşuldaki değişkeni değiştirmezsen döngü bitmez.', 'n = 3\nwhile n > 0:\n    print(n)\n    n -= 1',
+      ['Bitene kadar tekrarla', 'n her turda 1 azalıyor. 0 olunca döngü bitiyor.', 'n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint("Yarış başladı!")'],
+      ['Döngü bitsin', 'Odun her turda 1 azalmalı.', 'odun = 4\nwhile odun > 0:\n    print("Yanıyor", odun)\n    odun -= ___', 'odun = 4\nwhile odun > 0:\n    print("Yanıyor", odun)\n    odun -= 1', '-= soldakinden sağdakini çıkarır.', '1'],
+      ['while sende', 'yol 0\'dan büyükken Koş yazdır ve yol değişkenini her turda 2 azalt.', '', 'while yol > 0:\n    print("Koş")\n    yol -= 2', 'while yol > 0: ile başla.', 'İçeride iki satır var: print("Koş") ve yol -= 2', { p: ['yol = 6', 'yol = 10'] }]),
+    /* ---- İleri ---- */
+    D('def ile kendi komutunu tanımlarsın. Çalışması için adını parantezle çağırman gerekir.', 'def ad():\n    yapılacak satırlar\n\nad()',
+      ['Kendi komutun', 'mola fonksiyonu bir kez yazıldı, iki kez çağrıldı.', 'def mola():\n    print("Dur")\n    print("Su iç")\n\nmola()\nmola()'],
+      ['Fonksiyonu çağır', 'Tanım hazır, çağrı eksik.', 'def hav():\n    print("Hav hav")\n\n___', 'def hav():\n    print("Hav hav")\n\nhav()', 'Fonksiyonun adını ve parantezi yaz.', 'hav()'],
+      ['Tanımla ve çağır', 'selam adında, Merhaba yazdıran bir fonksiyon yaz ve bir kez çağır.', '', 'def selam():\n    print("Merhaba")\n\nselam()', 'def selam(): ile başla.', 'Tanımın altına, en soldan selam() yaz.', { n: [['Def', 'def ile fonksiyon yazmalısın.']], x: 'selam()' }]),
+    D('Parametre, parantez içinde fonksiyona verilen değerdir. return cevabı geri gönderir.', 'def topla(a, b):\n    return a + b\n\nprint(topla(2, 3))',
+      ['Değer ver, cevap al', 'x yerine 4 giriyor, return 16\'yı geri gönderiyor.', 'def kare(x):\n    return x * x\n\nprint(kare(4))'],
+      ['Cevabı geri gönder', 'Fonksiyon iki sayının farkını döndürsün.', 'def fark(a, b):\n    ___ a - b\n\nprint(fark(9, 4))', 'def fark(a, b):\n    return a - b\n\nprint(fark(9, 4))', 'print değil, cevabı geri veren sözcük.', 'return'],
+      ['Kendi hesabın', 'mama(kopek) fonksiyonu yaz; köpek sayısının 3 katını döndürsün.', '', 'def mama(kopek):\n    return kopek * 3', 'def mama(kopek): ile başla.', 'return kopek * 3', { x: 'print(mama(4), mama(7))' }]),
+    D('Sözlük süslü parantezle yazılır: anahtar: değer. Değere köşeli parantezle ulaşılır.', 'd = {"çay": 10}\nd["kahve"] = 15\nprint(d["çay"])',
+      ['Ad ve değer çiftleri', 'Her köpeğin yaşı adıyla birlikte duruyor.', 'yas = {"Boncuk": 4, "Duman": 2}\nprint(yas["Boncuk"])\nfor ad, y in yas.items():\n    print(ad, y)'],
+      ['Anahtarı yaz', 'Kahvenin fiyatını yazdır.', 'menu = {"çay": 10, "kahve": 15}\nprint(menu[___])', 'menu = {"çay": 10, "kahve": 15}\nprint(menu["kahve"])', 'Anahtar bir metin.', 'Tırnaklarıyla "kahve"'],
+      ['Yeni kayıt', 'puan sözlüğüne "Pamuk" için 7 ekle ve sözlüğü yazdır.', 'puan = {"Boncuk": 9}\n', 'puan = {"Boncuk": 9}\npuan["Pamuk"] = 7\nprint(puan)', 'puan["Pamuk"] = ... biçiminde eklenir.', 'puan["Pamuk"] = 7 yaz, sonra print(puan)']),
+    D('Liste üreteci: [ifade for x in liste if koşul]. split metni böler, [::-1] ters çevirir.', '[x * 2 for x in sayilar]\nmetin.split("-")\nmetin[::-1]',
+      ['Tek satırda yeni liste', 'Üreteç her sayıyı ikiye katlıyor; [::-1] metni ters çeviriyor.', 'sayilar = [1, 2, 3]\nprint([x * 2 for x in sayilar])\nprint("kar"[::-1])'],
+      ['Süzgeç ekle', 'Yalnızca 10\'dan büyükler kalsın.', 'veri = [4, 15, 9, 22]\nprint([v for v in veri if v ___ 10])', 'veri = [4, 15, 9, 22]\nprint([v for v in veri if v > 10])', 'Hangi işaret "büyük" demek?', '>'],
+      ['Üreteci sen yaz', 'Her elemana 1 eklenmiş yeni listeyi yazdır.', 'n = [3, 6, 9]\n', 'n = [3, 6, 9]\nprint([x + 1 for x in n])', 'Köşeli parantez içinde önce ne olacağını yaz: x + 1', 'print([x + 1 for x in n])']),
+    /* ---- Makine öğrenmesi ---- */
+    D('Model kurmadan önce veriye bakılır. Ortalama = toplam / adet.', 'ort = sum(veri) / len(veri)\nprint(min(veri), max(veri))',
+      ['Veriye bak', 'Beş buz ölçümünün en küçüğü, en büyüğü ve ortalaması.', 'buz = [12, 15, 11, 20, 17]\nprint(min(buz), max(buz))\nprint(sum(buz) / len(buz))'],
+      ['Toplamı bul', 'Ortalama için önce hangi fonksiyon gerekir?', 'v = [2, 4, 6]\nprint(___(v) / len(v))', 'v = [2, 4, 6]\nprint(sum(v) / len(v))', 'Toplam, İngilizcede sum.', 'sum'],
+      ['Aralığı ölç', 'v listesinin en büyüğü ile en küçüğü arasındaki farkı yazdır.', '', 'print(max(v) - min(v))', 'max(v) ve min(v) kullan.', 'print(max(v) - min(v))', { p: ['v = [3, 9, 5]', 'v = [10, -2]'] }]),
+    D('Sınıflandıran model örneğe bakıp etiket döndürür. Doğruluk = doğru tahmin / toplam tahmin.', 'def model(x):\n    if x > esik:\n        return "a"\n    return "b"',
+      ['İlk modelin', 'Bu model tek bir kurala bakıp etiket veriyor.', 'def model(egim):\n    if egim > 30:\n        return "tehlikeli"\n    return "güvenli"\n\nprint(model(45), model(12))'],
+      ['Etiketi döndür', 'Eşiğin altındakilere "ince" etiketi ver.', 'def model(buz):\n    if buz < 10:\n        return ___\n    return "kalın"\n\nprint(model(6), model(18))', 'def model(buz):\n    if buz < 10:\n        return "ince"\n    return "kalın"\n\nprint(model(6), model(18))', 'Etiket bir metin.', 'Tırnaklarıyla "ince"'],
+      ['Doğruluğu hesapla', 'dogru ve toplam hazır. Doğruluk oranını yazdır.', '', 'print(dogru / toplam)', 'Doğru sayısını toplama böl.', 'print(dogru / toplam)', { p: ['dogru = 8\ntoplam = 10', 'dogru = 3\ntoplam = 4'] }]),
+    D('En yakın komşu: yeni örneğin eski kayıtlara uzaklığını abs(x - k) ile ölç, en küçük farkı seç.', 'fark = abs(x - k)\nif fark < en_yakin:\n    en_yakin = fark',
+      ['Benzerliği ölç', 'Fark ne kadar küçükse iki örnek o kadar benzer.', 'yeni = 12\nfor k in [10, 30, 14]:\n    print(k, abs(yeni - k))'],
+      ['Eksiden kurtul', 'Farkın işareti önemli değil. Mutlak değer alan fonksiyonu yaz.', 'print(___(5 - 9))', 'print(abs(5 - 9))', 'Üç harfli: a ile başlar.', 'abs'],
+      ['En küçük fark', 'x ile kayitlar listesindeki sayılar arasındaki en küçük farkı yazdır.', '', 'print(min([abs(x - k) for k in kayitlar]))', 'Önce bütün farkların listesini üret.', 'print(min([abs(x - k) for k in kayitlar]))', { p: ['x = 12\nkayitlar = [3, 10, 40]', 'x = 7\nkayitlar = [20, 1]'] }]),
+    D('Eğitim: tahmin et, hatayı bul, ağırlığı hatanın küçük bir parçası kadar düzelt, tekrarla.', 'hata = gercek - tahmin\nw += hata * oran',
+      ['Model öğreniyor', 'w her turda 10\'a yaklaşıyor. Değişkenler bölümünde hatanın küçülmesini izle.', 'w = 0\nfor tur in range(5):\n    hata = 10 - w\n    w += hata * 0.5\n    print(w)'],
+      ['Hatayı bul', 'Hata, gerçek değer ile tahmin arasındaki farktır.', 'gercek = 20\ntahmin = 14\nhata = gercek ___ tahmin\nprint(hata)', 'gercek = 20\ntahmin = 14\nhata = gercek - tahmin\nprint(hata)', 'Fark hangi işlemle bulunur?', '-'],
+      ['Tek adım eğitim', 'w değişkenine hata * oran ekle ve w değerini yazdır.', '', 'w += hata * oran\nprint(w)', 'Eklemek için += kullan.', 'w += hata * oran yaz, sonra print(w)', { p: ['w = 2\nhata = 10\noran = 0.5', 'w = 0\nhata = 4\noran = 0.25'] }]),
+  ];
+  const G = [[0, 2], [1, 3], [20], [21]];
+  root.PK.ETAP.forEach((e, i) => { Object.assign(e, DERS[i]); if (G[i]) e.gecit = G[i]; });
+})(typeof window === 'undefined' ? globalThis : window);

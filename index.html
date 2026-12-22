@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>PyKızak</title>
+<meta name="claude:search" content="Köpekli kızak yarışıyla Python öğreten Türkçe 3B oyun. Oyuncu kızağı sürer, rakiplerle yarışır; kurt, ayı, çığ, tipi ve dağ evi duraklarında çıkan sorunları gerçek Python kodu yazarak çözer. Acemi, Orta, İleri ve Makine öğrenmesi düzeylerinde 16 etap, dükkân, gece gündüz ve kar manzaraları var. Kodlama oyunu, Python oyunu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="acilis">
+<canvas id="tuval" aria-label="Oyun sahnesi"></canvas>
+
+<div id="hud">
+  <div id="ust">
+    <button id="menu-ac" class="cam"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zm0 0v13m6-10v13"/></svg><span>Bölümler</span></button>
+    <div id="serit"><div id="yolcubuk"></div></div>
+    <button id="tam" class="cam yuvar" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button id="ayar-ac" class="cam yuvar" aria-label="Ayarlar" title="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
+  </div>
+  <div id="olcum">
+    <span id="sira"></span><span id="para"></span><span id="saat"></span><span id="hizim"></span>
+    <label>Enerji<i><b id="enerji"></b></i></label><label>Isı<i class="isi"><b id="isi"></b></i></label>
+  </div>
+  <div id="haber" aria-live="polite"></div>
+  <div id="bakis" aria-label="Kamera">
+    <button data-b="yakin" aria-label="Yaklaş">+</button><button data-b="uzak" aria-label="Uzaklaş">−</button>
+    <button data-b="sol" aria-label="Kamerayı sola çevir"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button data-b="sag" aria-label="Kamerayı sağa çevir"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+    <button data-b="yukari" aria-label="Kamerayı yukarı al"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button><button data-b="asagi" aria-label="Kamerayı aşağı al"><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></svg></button>
+    <button data-b="sifir" class="genis">Düzelt</button>
+  </div>
+  <div id="eylem"><button data-e="mama"></button><button data-e="termos"></button><button data-e="ates">Ateş yak</button><button data-e="firtina">Fırtına çağır</button></div>
+  <div id="dokun"><button data-d="sol" aria-label="Sol şerit"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button data-d="zipla">Zıpla</button><button data-d="sag" aria-label="Sağ şerit"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
+</div>
+<div id="balon" hidden></div>
+<div id="perde"></div>
+
+<section id="durak" hidden aria-label="Dağ evi">
+  <div class="ust"><h2 id="durak-ad"></h2><p id="durak-yazi"></p></div>
+  <div class="grup"><b>Otur</b><button data-o="bahce">Bahçe</button><button data-o="cam">Cam kenarı</button><button data-o="soba">Soba başı</button></div>
+  <div class="grup" id="icecekler"><b>İç</b></div>
+  <div class="grup son"><button id="durak-dukkan">Dükkân</button><button id="durak-ana" class="ana"></button></div>
+</section>
+
+<section id="panel" hidden aria-label="Kod görevi">
+  <div id="baslik"><span id="tur"></span><h2 id="ad"></h2><span id="odul"></span></div>
+  <div id="asama"></div>
+  <p id="soru"></p>
+  <details id="ders"><summary id="konu"></summary><p id="ders-metin"></p><pre id="ders-ornek" class="kodk"></pre></details>
+  <figure id="mini" hidden><figcaption></figcaption><div class="kay"><div id="izgara"></div></div></figure>
+  <div id="hazir" hidden></div>
+  <div id="editor"><div id="satirlar" aria-hidden="true"></div><div id="alan"><pre id="renk" aria-hidden="true"></pre><textarea id="kod" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python kodu"></textarea></div></div>
+  <div id="secim" hidden></div>
+  <div id="komutlar"></div>
+  <div id="tuslar"><button id="calistir" class="ana">Çalıştır</button><button id="ipucu"></button><button id="sifirla">Baştan yaz</button></div>
+  <div id="sonuc" aria-live="polite" hidden></div>
+  <div id="alt"><div><h3>Ekran çıktısı</h3><pre id="cikti"></pre></div><div><h3>Değişkenler</h3><div id="degisken"></div></div></div>
+  <div id="rakipler"></div>
+</section>
+
+<section id="giris">
+  <div>
+    <h1>PyKızak</h1>
+    <p>Kızağını sür, rakiplerini geç, yoldaki her derdi Python koduyla çöz.</p>
+    <form id="giris-form"><label for="isim">Kızakçının adı</label><div><input id="isim" maxlength="20" placeholder="Adını yaz" autocomplete="off"><button class="ana">Yarışa gir</button></div></form>
+    <button id="nasil-ac" class="duz">Nasıl oynanır?</button>
+  </div>
+</section>
+
+<dialog id="menu">
+  <form method="dialog"><h2>Bölümler</h2><button>Kapat</button></form>
+  <p id="toplam"></p><div id="duzeyler"></div>
+  <div class="dip"><button id="devam" class="ana" hidden></button><button id="dukkan-ac">Dükkân</button><button id="nasil2">Nasıl oynanır?</button><button id="ogretmen">Öğretmen girişi</button></div>
+  <form id="ogretmen-form" hidden><label for="sifre">Öğretmen kodu (bütün bölümleri açar)</label><div><input id="sifre" autocomplete="off" inputmode="numeric"><button class="ana">Kilitleri aç</button></div><p id="ogretmen-not"></p></form>
+</dialog>
+
+<dialog id="dukkan"><form method="dialog"><h2>Dükkân</h2><strong id="kese"></strong><button>Kapat</button></form><div id="raflar"></div></dialog>
+
+<dialog id="ayarlar"><form method="dialog"><h2>Ayarlar</h2><button>Kapat</button></form><div id="ayar-liste"></div><div class="dip"><button id="ayar-nasil">Nasıl oynanır?</button><button id="ilerleme-sil">İlerlemeyi sıfırla</button></div></dialog>
+
+<dialog id="nasil"><form method="dialog"><h2>Nasıl oynanır?</h2><button>Kapat</button></form>
+  <div class="iki">
+    <section><h3>Amaç</h3><p>Kızağı köye rakiplerinden önce ulaştır. Yolda ve dağ evlerinde çıkan sorunları Python kodu yazarak çözersin. Kodu ipucusuz çözersen kızak turbo hız kazanır.</p></section>
+    <section><h3>Sürüş</h3><table><tr><td>Yolun soluna ya da sağına tıkla <kbd>←</kbd> <kbd>→</kbd></td><td>O şeride geç</td></tr><tr><td>İleriye tıkla <kbd>↑</kbd></td><td>Hızlan</td></tr><tr><td>Kızağa tıkla <kbd>↓</kbd></td><td>Yavaşla</td></tr><tr><td>Zıpla düğmesi <kbd>Boşluk</kbd></td><td>Tomruğun üstünden zıpla</td></tr></table><p>Hızlı giderken köpekler daha çabuk yorulur.</p><p>Kayaların yanından geç, paraları topla. Kaya ve kar yığını kızağı yavaşlatır.</p></section>
+    <section><h3>Kamera</h3><p>Fareyle ya da parmağınla sürükleyerek etrafa bak. Tekerlek veya iki parmakla yakınlaş. Sağdaki düğmeler de aynı işi yapar; Düzelt görüntüyü eski haline getirir.</p></section>
+    <section><h3>Bölümler</h3><p>Sıra print, değişken, işlemler, if, döngüler diye ilerler. Her bölüm yarıştan önce üç adımlık bir dersle başlar: örneği çalıştır, boşluğu doldur, kendin yaz. Sonra öğrendiğini yolda kullanırsın.</p></section>
+    <section><h3>Kod görevleri</h3><p>Beş tür görev var: eksik kodu tamamla, hatalı kodu düzelt, kodu sıfırdan yaz, satırları sırala, çıktıyı tahmin et. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> kodu çalıştırır.</p></section>
+    <section><h3>İpuçları</h3><p>İlk ipucu konunun kuralını hatırlatır, sonrakiler çözüme yaklaştırır. Üç ipucu var ve her biri 8 para eksiltir. Üçünden sonra da çözemezsen doğru cevap gösterilir; o görevden para gelmez ama yola devam edersin.</p></section>
+    <section><h3>Enerji ve ısı</h3><p>Köpekler koştukça yorulur, tipide üşür. Mama enerji, termos ısı verir. Isı çok düşerse durup kodla ateş yakman gerekir.</p></section>
+    <section><h3>Tipi ve gece</h3><p>Tipide görüş kapanır. İstersen "Fırtına çağır" ile kendin çıkarabilirsin: zor olur ama paralar iki kat sayılır. Gece kızak yavaş gider ve çabuk geçer.</p></section>
+    <section><h3>Dağ evleri</h3><p>Her etapta iki durak var. Kod görevlerini çöz, çayını al, bahçede, cam kenarında ya da soba başında manzarayı izle. Alarm çalınca kızağı topla; rakipler beklemez.</p></section>
+    <section><h3>Dükkân</h3><p>Paranla daha hızlı kızak, daha güçlü köpek takımı, mama ve termos al.</p></section>
+    <section><h3>Dikkat et</h3><p>Büyük küçük harf önemlidir, iki noktayı unutma, blokları 4 boşluk içeri yaz. Hata mesajını oku: hangi satıra bakman gerektiğini söyler.</p></section>
+  </div>
+</dialog>
+
+<dialog id="bitti"><div id="yildiz"></div><h2 id="bitti-baslik"></h2><p id="bitti-metin"></p><ol id="kursu"></ol><ul id="bitti-liste"></ul><div class="dip"><button id="tekrar">Yeniden yarış</button><button id="bitti-dukkan">Dükkân</button><button id="sonraki" class="ana"></button></div></dialog>
+<dialog id="belge"><form method="dialog"><h2>Sertifika</h2><button>Kapat</button></form><canvas id="belge-tuval" width="1400" height="990"></canvas><div class="dip"><button id="belge-indir" class="ana" hidden>PNG olarak indir</button></div></dialog>
+
+<script src="js/three.min.js"></script>
+<script src="js/python.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
