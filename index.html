@@ -49,6 +49,8 @@
   <details id="ders"><summary id="konu"></summary><p id="ders-metin"></p><pre id="ders-ornek" class="kodk"></pre></details>
   <figure id="mini" hidden><figcaption></figcaption><div class="kay"><div id="izgara"></div></div></figure>
   <div id="hazir" hidden></div>
+  <div id="giris-turu" role="group" aria-label="Kod yazma yolu"><button data-g="surukle">Sürükle bırak</button><button data-g="yaz">Klavyeyle yaz</button></div>
+  <div id="blok" hidden><p class="yol"></p><div class="raf" aria-label="Hazır parçalar"></div><div class="prog"></div><button class="geri">Geri al</button></div>
   <div id="editor"><div id="satirlar" aria-hidden="true"></div><div id="alan"><pre id="renk" aria-hidden="true"></pre><textarea id="kod" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python kodu"></textarea></div></div>
   <div id="secim" hidden></div>
   <div id="komutlar"></div>
@@ -84,7 +86,7 @@
     <section><h3>Sürüş</h3><table><tr><td>Yolun soluna ya da sağına tıkla <kbd>←</kbd> <kbd>→</kbd></td><td>O şeride geç</td></tr><tr><td>İleriye tıkla <kbd>↑</kbd></td><td>Hızlan</td></tr><tr><td>Kızağa tıkla <kbd>↓</kbd></td><td>Yavaşla</td></tr><tr><td>Zıpla düğmesi <kbd>Boşluk</kbd></td><td>Tomruğun üstünden zıpla</td></tr></table><p>Hızlı giderken köpekler daha çabuk yorulur.</p><p>Kayaların yanından geç, paraları topla. Kaya ve kar yığını kızağı yavaşlatır.</p></section>
     <section><h3>Kamera</h3><p>Fareyle ya da parmağınla sürükleyerek etrafa bak. Tekerlek veya iki parmakla yakınlaş. Sağdaki düğmeler de aynı işi yapar; Düzelt görüntüyü eski haline getirir.</p></section>
     <section><h3>Bölümler</h3><p>Sıra print, değişken, işlemler, if, döngüler diye ilerler. Her bölüm yarıştan önce üç adımlık bir dersle başlar: örneği çalıştır, boşluğu doldur, kendin yaz. Sonra öğrendiğini yolda kullanırsın.</p></section>
-    <section><h3>Kod görevleri</h3><p>Beş tür görev var: eksik kodu tamamla, hatalı kodu düzelt, kodu sıfırdan yaz, satırları sırala, çıktıyı tahmin et. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> kodu çalıştırır.</p></section>
+    <section><h3>Kod görevleri</h3><p>Kodu iki yoldan yazabilirsin: hazır parçaları sürükleyip bırak ya da klavyeyle yaz. İstediğin an birinden diğerine geç, yazdıkların kaybolmaz. Parçayı iki satırın arasına bırakırsan eklenir, bir satırın üstüne bırakırsan onun yerine geçer. Satıra dokununca sola, sağa kaydırma ve silme düğmeleri çıkar. Beş tür görev var: eksik kodu tamamla, hatalı kodu düzelt, kodu sıfırdan yaz, satırları sırala, çıktıyı tahmin et. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> kodu çalıştırır.</p></section>
     <section><h3>İpuçları</h3><p>İlk ipucu konunun kuralını hatırlatır, sonrakiler çözüme yaklaştırır. Üç ipucu var ve her biri 8 para eksiltir. Üçünden sonra da çözemezsen doğru cevap gösterilir; o görevden para gelmez ama yola devam edersin.</p></section>
     <section><h3>Enerji ve ısı</h3><p>Köpekler koştukça yorulur, tipide üşür. Mama enerji, termos ısı verir. Isı çok düşerse durup kodla ateş yakman gerekir.</p></section>
     <section><h3>Tipi ve gece</h3><p>Tipide görüş kapanır. İstersen "Fırtına çağır" ile kendin çıkarabilirsin: zor olur ama paralar iki kat sayılır. Gece kızak yavaş gider ve çabuk geçer.</p></section>
@@ -102,6 +104,7 @@
 <script src="js/levels.js"></script>
 <script src="js/tasks.js"></script>
 <script src="js/lessons.js"></script>
+<script src="js/blocks.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/app.js"></script>
 </body>

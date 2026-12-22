@@ -19,6 +19,8 @@ Köpekli kızak yarışıyla Python öğreten Türkçe 3B oyun. Oyuncu kızağı
 
 Her bölüm üç adımlık dersle başlar (örneği çalıştır, boşluğu doldur, kendin yaz). Sonra yarışta: iki yol olayı (kurt, ayı, çığ, tipi, devrilen ağaç, düello), bir ya da iki zorlu geçit, iki dağ evi durağı (toplam dört görev) ve üç rakip.
 
+Kod iki yoldan yazılır: hazır parçaları sürükleyip bırakarak ya da klavyeyle. Parçalar çözümden kendiliğinden üretilir, aralarına yanlışlar da karışır.
+
 Görev türleri: eksik kod, hatalı kod, kodu yaz, satırları sırala, çıktıyı tahmin et. Kodun çıktısı çözümle karşılaştırılır; çoğu görev farklı değerlerle de denenir. Üç ipucundan sonra doğru cevap gösterilir.
 
 ## Tuşlar
@@ -40,6 +42,7 @@ js/python.js     küçük Python yorumlayıcısı
 js/levels.js     zorlu geçitler
 js/tasks.js      düzeyler, etaplar, kod görevleri
 js/lessons.js    bölüm dersleri ve konu kuralları
+js/blocks.js     sürükle bırak kod parçaları
 js/scene.js      3B dünya
 js/app.js        yarış, kod paneli, dağ evi, dükkân, ayarlar
 js/three.min.js  Three.js r160 (MIT lisansı)
